@@ -1,0 +1,99 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "22f0bbc8-cecf-4bb4-8ea7-26e79908b84d",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Multiple Linear Regression Predictions:\n",
+      " [2.99791571 5.24074895 2.88710462 4.46278999 4.18737769 6.42469873\n",
+      " 5.52167345 5.04763726 4.96533665 4.10507709 6.2173318  4.7041796\n",
+      " 1.7601758  1.89075432 4.73820228 1.79419848 1.41671814 3.69908627\n",
+      " 3.48620713 3.35562861 3.82966479 6.03847535 4.05679916 1.7601758\n",
+      " 3.97449856 4.68992436 1.33992973 1.54729666 3.96024332 5.55018393]\n",
+      "MAE: 0.47347111857391444\n",
+      "MSE: 0.3661215740524252\n",
+      "RMSE: 0.6050798080025686\n",
+      "\n",
+      "Simple Linear Regression Predictions:\n",
+      " [1.12661926 4.7958315  6.26351639 3.14468599 3.69506782 4.61237089\n",
+      " 3.87852844 4.06198905 4.06198905 2.22738293 2.22738293 3.69506782\n",
+      " 3.51160721 6.63043762 1.67700109 4.61237089 3.14468599 2.59430415\n",
+      " 5.16275272 2.04392232 4.7958315  1.12661926 2.59430415 6.26351639\n",
+      " 1.8604617  2.96122538 2.41084354 5.34621333 5.52967395 4.42891027]\n",
+      "MAE: 0.7491153879941782\n",
+      "MSE: 0.7657967569767258\n",
+      "RMSE: 0.8750981413400019\n"
+     ]
+    }
+   ],
+   "source": [
+    "import pandas as pd\n",
+    "import numpy as np\n",
+    "from sklearn.model_selection import train_test_split\n",
+    "from sklearn.linear_model import LinearRegression\n",
+    "from sklearn import metrics\n",
+    "\n",
+    "iris = pd.read_csv(r\"C:\\Users\\asuto\\Downloads\\IRIS.csv\")\n",
+    "\n",
+    "# Multiple Linear Regression\n",
+    "x = iris[['SepalLengthCm', 'SepalWidthCm']]\n",
+    "y = iris['PetalLengthCm']\n",
+    "x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.2)\n",
+    "mlr_model = LinearRegression().fit(x_train, y_train)\n",
+    "y_pred_mlr = mlr_model.predict(x_test)\n",
+    "\n",
+    "print(\"Multiple Linear Regression Predictions:\\n\", y_pred_mlr)\n",
+    "print(\"MAE:\", metrics.mean_absolute_error(y_test, y_pred_mlr))\n",
+    "print(\"MSE:\", metrics.mean_squared_error(y_test, y_pred_mlr))\n",
+    "print(\"RMSE:\", np.sqrt(metrics.mean_squared_error(y_test, y_pred_mlr)))\n",
+    "\n",
+    "# Simple Linear Regression\n",
+    "x = iris[['SepalLengthCm']]\n",
+    "y = iris['PetalLengthCm']\n",
+    "x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.2)\n",
+    "slr_model = LinearRegression().fit(x_train, y_train)\n",
+    "y_pred_slr = slr_model.predict(x_test)\n",
+    "\n",
+    "print(\"\\nSimple Linear Regression Predictions:\\n\", y_pred_slr)\n",
+    "print(\"MAE:\", metrics.mean_absolute_error(y_test, y_pred_slr))\n",
+    "print(\"MSE:\", metrics.mean_squared_error(y_test, y_pred_slr))\n",
+    "print(\"RMSE:\", np.sqrt(metrics.mean_squared_error(y_test, y_pred_slr)))\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "bb975ed0-6c5f-40b6-ac21-496ac29bd4cd",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.10.10"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
